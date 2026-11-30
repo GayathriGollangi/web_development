@@ -4,14 +4,27 @@ const initialDetails = {
   username: "",
   gender: "",
   isMarried: "no",
+  favCols: [
+    { color: "Red", checked: false },
+    { color: "Blue", checked: false },
+    { color: "Green", checked: false },
+  ],
 };
 
 const FormDemo = () => {
   const [formData, setFormData] = useState(initialDetails);
 
-  const handleChange = (event) => {
-    const { name, value } = event.target;
-    setFormData({ ...formData, [name]: value });
+  const handleChange = (event, index) => {
+    const { name, value, checked } = event.target;
+
+    if (name === "favCols") {
+      const newFavCols = [...formData.favCols];
+      newFavCols[index].checked = checked;
+
+      setFormData({ ...formData, favCols: newFavCols });
+    } else {
+      setFormData({ ...formData, [name]: value });
+    }
   };
 
   const handleSubmit = (event) => {
@@ -22,7 +35,7 @@ const FormDemo = () => {
 
   return (
     <div>
-      <form action="submit" onSubmit={handleSubmit}>
+      <form onSubmit={handleSubmit}>
         <input
           type="text"
           placeholder="enter ur username"
@@ -30,14 +43,18 @@ const FormDemo = () => {
           onChange={handleChange}
           value={formData.username}
         />
+        <br />
         <select name="gender" onChange={handleChange} value={formData.gender}>
+          <option value="">Select Gender</option>
           <option value="male">male</option>
           <option value="female">female</option>
         </select>
+        <br />
         <input
           type="radio"
           name="isMarried"
           value="yes"
+          checked={formData.isMarried === "yes"}
           onChange={handleChange}
         />
         yes
@@ -45,10 +62,25 @@ const FormDemo = () => {
           type="radio"
           name="isMarried"
           value="no"
+          checked={formData.isMarried === "no"}
           onChange={handleChange}
-          checked
         />
         no
+        <br />
+        {formData.favCols.map((colorObj, index) => {
+          return (
+            <label key={colorObj.color}>
+              <input
+                type="checkbox"
+                name="favCols"
+                checked={colorObj.checked}
+                onChange={(e) => handleChange(e, index)}
+              />
+              {colorObj.color}
+            </label>
+          );
+        })}
+        <br />
         <input type="submit" />
       </form>
     </div>
