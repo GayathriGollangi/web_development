@@ -1,16 +1,12 @@
 import React, { useRef, useState } from "react";
+import RefDemo from "./RefDemo";
+import FormDemo from "./FormDemo";
 
 const App = () => {
-  const inputVal = useRef(0);
-  const handleRef = () => {
-    console.log(inputVal.current.value);
-  };
   return (
     <div>
-      {/* <h1>{inputVal}</h1> */}
-      <input type="text" ref={inputVal} />
-
-      <button onClick={handleRef}>start</button>
+      {/* <RefDemo /> */}
+      <FormDemo />
     </div>
   );
 };
