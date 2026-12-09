@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from "react";
+import { Link } from "react-router";
 
 const Users = () => {
   const [data, setData] = useState([]);
@@ -25,6 +26,7 @@ const Users = () => {
           <div key={element.id}>
             <img src={element.avatar} alt="avatar" />
             <h2>{element.first_name}</h2>
+            <Link to={`/user/${element.id}`}>View User</Link>
           </div>
         );
       })}
