@@ -1,5 +1,6 @@
 import { NavLink } from "react-router";
 import { useGlobalContext } from "../context/AuthContextProvider";
+import { ToastContainer, toast } from "react-toastify";
 
 const links = [
   { text: "Home", path: "/" },
