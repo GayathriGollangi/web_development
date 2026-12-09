@@ -5,7 +5,8 @@ import Users from "../pages/Users";
 import User from "../pages/User";
 import { Route, Routes } from "react-router";
 import PrivateRoute from "./PrivateRoute";
-
+import NotFound from "../pages/NotFound";
+import Login from "../pages/Login";
 const AllRoutes = () => {
   return (
     <>
@@ -21,6 +22,8 @@ const AllRoutes = () => {
           }
         />
         <Route path="/user/:id" element={<User />} />
+        <Route path="/login" element={<Login />} />
+        <Route path="*" element={<NotFound />} />
       </Routes>
     </>
   );

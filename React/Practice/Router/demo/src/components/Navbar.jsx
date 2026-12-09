@@ -1,4 +1,5 @@
 import { NavLink } from "react-router";
+import { useGlobalContext } from "../context/AuthContextProvider";
 
 const links = [
   { text: "Home", path: "/" },
@@ -7,6 +8,7 @@ const links = [
 ];
 
 const Navbar = () => {
+  const { isAuth, login, logout } = useGlobalContext();
   return (
     <div>
       {links.map((link) => {
@@ -24,6 +26,12 @@ const Navbar = () => {
           </NavLink>
         );
       })}
+      <p>user logged in {isAuth ? "yes" : "No"}</p>
+      {isAuth ? (
+        <button onClick={logout}>Logout</button>
+      ) : (
+        <button onClick={login}>Login</button>
+      )}
     </div>
   );
 };
