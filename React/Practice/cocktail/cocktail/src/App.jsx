@@ -1,31 +1,44 @@
 import React from "react";
-import { createBrowserRouter, Route, Link } from "react-router-dom";
+import { Link, createBrowserRouter } from "react-router-dom";
+import About from "./pages/About";
+import Navbar from "./component/Navbar";
+import Newsletter from "./pages/NewsLetter";
 
 export const router = createBrowserRouter([
   {
     path: "/",
     element: (
-      <div>
-        <h1>Hello World</h1>
-        <Link to="home">Home</Link>
-      </div>
+      <>
+        <Navbar />
+      </>
     ),
   },
   {
-    path: "home",
-    element: <div>Home</div>,
+    path: "/home",
+    element: (
+      <>
+        <Navbar />
+        <h1>Home</h1>
+      </>
+    ),
   },
   {
-    path: "about",
-    element: <div>About</div>,
+    path: "/about",
+    element: (
+      <>
+        <Navbar />
+        <About />
+      </>
+    ),
   },
   {
-    path: "newsletter",
-    element: <div>News letter</div>,
-  },
-  {
-    path: "error",
-    element: <div>Error</div>,
+    path: "/newsletter",
+    element: (
+      <>
+        <Navbar />
+        <Newsletter />
+      </>
+    ),
   },
 ]);
 
