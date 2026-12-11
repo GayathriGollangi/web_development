@@ -7,18 +7,30 @@ export const router = createBrowserRouter([
     element: (
       <div>
         <h1>Hello World</h1>
-        <Link to="about">About Us</Link>
+        <Link to="home">Home</Link>
       </div>
     ),
+  },
+  {
+    path: "home",
+    element: <div>Home</div>,
   },
   {
     path: "about",
     element: <div>About</div>,
   },
+  {
+    path: "newsletter",
+    element: <div>News letter</div>,
+  },
+  {
+    path: "error",
+    element: <div>Error</div>,
+  },
 ]);
 
 const App = () => {
-  return <div>App</div>;
+  return <div>Cocktail</div>;
 };
 
 export default App;
