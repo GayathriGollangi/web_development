@@ -12,6 +12,7 @@ const Navbar = () => {
         <NavLink to="/about">About</NavLink>
         <NavLink to="/newsletter">NewsLetter</NavLink>
       </nav>
+      <Outlet />
     </header>
   );
 };

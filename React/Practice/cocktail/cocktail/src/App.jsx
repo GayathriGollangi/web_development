@@ -2,43 +2,29 @@ import React from "react";
 import { Link, createBrowserRouter } from "react-router-dom";
 import About from "./pages/About";
 import Navbar from "./component/Navbar";
-import Newsletter from "./pages/NewsLetter";
+import Error from "./pages/Error";
+import Home from "./pages/Home";
+import NewsLetter from "./pages/NewsLetter";
 
 export const router = createBrowserRouter([
   {
     path: "/",
-    element: (
-      <>
-        <Navbar />
-      </>
-    ),
-  },
-  {
-    path: "/home",
-    element: (
-      <>
-        <Navbar />
-        <h1>Home</h1>
-      </>
-    ),
-  },
-  {
-    path: "/about",
-    element: (
-      <>
-        <Navbar />
-        <About />
-      </>
-    ),
-  },
-  {
-    path: "/newsletter",
-    element: (
-      <>
-        <Navbar />
-        <Newsletter />
-      </>
-    ),
+    element: <Navbar />,
+    errorElement: <Error />,
+    children: [
+      {
+        index: true,
+        element: <Home />,
+      },
+      {
+        path: "about",
+        element: <About />,
+      },
+      {
+        path: "newsletter",
+        element: <NewsLetter />,
+      },
+    ],
   },
 ]);
 
