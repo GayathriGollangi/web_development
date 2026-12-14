@@ -26,11 +26,17 @@ const todoReducerFunction = (state, action) => {
         ...state,
         { id: Date.now(), title: action.payload, status: false },
       ];
+    case "UPDATE_TASK":
+      return state.map((task) =>
+        task.id === action.payload ? { ...task, status: !task.status } : task,
+      );
   }
 };
 const Todo = () => {
   const [todos, dispatch] = useReducer(todoReducerFunction, initialTodos);
-  const updateTask = () => {};
+  const updateTask = (id) => {
+    dispatch({ type: "UPDATE_TASK", payload: id });
+  };
   const deleteTask = () => {};
 
   const addTask = (title) => {
