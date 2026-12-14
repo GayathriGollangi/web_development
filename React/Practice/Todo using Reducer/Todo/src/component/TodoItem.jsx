@@ -1,0 +1,17 @@
+import React from "react";
+
+const TodoItem = ({ todo, updateTask, deleteTask }) => {
+  console.log(todo);
+  return (
+    <div>
+      <li>
+        <span>{todo.title}</span>
+        <span>-{todo.status ? "Done" : "Not Done"}</span>
+        <button onClick={() => updateTask(id)}>Completed</button>
+        <button onClick={() => deleteTask(id)}>Delete</button>
+      </li>
+    </div>
+  );
+};
+
+export default TodoItem;
