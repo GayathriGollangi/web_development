@@ -64,23 +64,27 @@ const Todo = () => {
     dispatch({ type: "ADD_TASK", payload: title });
   };
   return (
-    <div>
-      <h2>Todo Items</h2>
-      <AddTodoItem addTask={addTask} />
-      {/* Pass addTask function as props */}
+    <div className="min-h-screen flex flex-col justify-start items-center px-4 py-12 bg-slate-100">
+      <div className="w-full max-w-2xl bg-white rounded-2xl shadow-lg p-6 sm:p-8">
+        <h2 className="text-3xl font-bold capitalize text-slate-800 text-center mb-6">
+          Todo Items
+        </h2>
+        <AddTodoItem addTask={addTask} />
+        {/* Pass addTask function as props */}
 
-      <ul>
-        {todos.map((todo) => {
-          return (
-            <TodoItem
-              key={todo.id} // Unique key for each todo
-              todo={todo} // Pass individual todo object
-              updateTask={updateTask} // Pass update function
-              deleteTask={deleteTask} // Pass delete function
-            />
-          );
-        })}
-      </ul>
+        <ul className="mt-4 space-y-3">
+          {todos.map((todo) => {
+            return (
+              <TodoItem
+                key={todo.id} // Unique key for each todo
+                todo={todo} // Pass individual todo object
+                updateTask={updateTask} // Pass update function
+                deleteTask={deleteTask} // Pass delete function
+              />
+            );
+          })}
+        </ul>
+      </div>
     </div>
   );
 };

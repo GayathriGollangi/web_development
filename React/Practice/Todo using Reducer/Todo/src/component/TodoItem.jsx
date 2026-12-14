@@ -6,22 +6,35 @@ const TodoItem = ({ todo, updateTask, deleteTask }) => {
   console.log(todo);
 
   return (
-    <div>
-      <li>
+    <div className="w-full max-w-2xl mx-auto">
+      <li className="flex items-center justify-between gap-4 my-3 p-4 bg-white rounded-lg shadow-md border border-slate-200">
         {/* Display todo title */}
-        <span>{todo.title}</span>
+        <span className="text-lg font-semibold text-slate-700 flex-1">
+          {todo.title}
+        </span>
 
         {/* Display task status based on boolean value */}
-        <span>-{todo.status ? "Done" : "Not Done"}</span>
+        <span
+          className={`text-sm font-medium ${todo.status ? "text-green-600" : "text-red-500"}`}
+        >
+          {todo.status ? "Done" : "Not Done"}
+        </span>
 
         {/* Call updateTask function with the current todo ID */}
-        <button onClick={() => updateTask(todo.id)}>
-          {/* Change button text based on task status */}
-          {todo.status ? "undo" : "completed"}
+        <button
+          onClick={() => updateTask(todo.id)}
+          className="px-4 py-2 bg-blue-500 text-white rounded-md hover:bg-blue-600 transition duration-200"
+        >
+          {todo.status ? "Undo" : "Completed"}
         </button>
 
         {/* Call deleteTask function with the current todo ID */}
-        <button onClick={() => deleteTask(todo.id)}>Delete</button>
+        <button
+          onClick={() => deleteTask(todo.id)}
+          className="px-4 py-2 bg-red-500 text-white rounded-md hover:bg-red-600 transition duration-200"
+        >
+          Delete
+        </button>
       </li>
     </div>
   );
