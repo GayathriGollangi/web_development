@@ -10,7 +10,7 @@ const TodoItem = ({ todo, updateTask, deleteTask }) => {
         <button onClick={() => updateTask(todo.id)}>
           {todo.status ? "undo" : "completed"}
         </button>
-        <button onClick={() => deleteTask(id)}>Delete</button>
+        <button onClick={() => deleteTask(todo.id)}>Delete</button>
       </li>
     </div>
   );

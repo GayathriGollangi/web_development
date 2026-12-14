@@ -30,6 +30,10 @@ const todoReducerFunction = (state, action) => {
       return state.map((task) =>
         task.id === action.payload ? { ...task, status: !task.status } : task,
       );
+    case "DELETE_TASK":
+      return state.filter((task) => task.id !== action.payload);
+    default:
+      return state;
   }
 };
 const Todo = () => {
@@ -37,7 +41,9 @@ const Todo = () => {
   const updateTask = (id) => {
     dispatch({ type: "UPDATE_TASK", payload: id });
   };
-  const deleteTask = () => {};
+  const deleteTask = (id) => {
+    dispatch({ type: "DELETE_TASK", payload: id });
+  };
 
   const addTask = (title) => {
     dispatch({ type: "ADD_TASK", payload: title });
