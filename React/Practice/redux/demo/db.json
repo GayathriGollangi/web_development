@@ -1,13 +1,24 @@
 {
   "todos": [
     {
-      "id": "1",
-      "title": "json server",
-      "author": "npm"
+      "title": "JS",
+      "id": "ZTJuzGP_82I"
     },
     {
-      "title": "redux",
-      "id": "VlH3BF1r3ns"
+      "title": "HTML",
+      "id": "gLobJCaTvk0"
+    },
+    {
+      "title": "TS",
+      "id": "ayNf23zbVb0"
+    },
+    {
+      "title": "React",
+      "id": "qg7bDoMemOs"
+    },
+    {
+      "title": "",
+      "id": "OYYu_qtLGxY"
     }
   ],
   "$schema": "./node_modules/json-server/schema.json"

@@ -1,13 +1,21 @@
 import React, { useState } from "react";
 import axios from "axios";
+import { useDispatch } from "react-redux";
+import {
+  todoPostFailureAction,
+  todoPostRequestAction,
+  todoPostSuccessAction,
+} from "../action";
 const TodoInput = () => {
   const [title, setTitle] = useState("");
+  const dispatch = useDispatch();
   const handleChange = (e) => {
     setTitle(e.target.value);
   };
 
   //post todo
   const postTodo = () => {
+    dispatch(todoPostRequestAction());
     const newTodo = {
       title: title,
     };
@@ -16,9 +24,11 @@ const TodoInput = () => {
       .post("http://localhost:3000/todos", newTodo)
       .then((res) => {
         //to the store -success
+        dispatch(todoPostSuccessAction(res.data));
       })
       .catch((error) => {
         //store  ==error
+        dispatch(todoPostFailureAction());
       });
   };
 

@@ -6,8 +6,7 @@ import TodoList from "./components/TodoList";
 const App = () => {
   return (
     <>
-      <Counter />
-      <TodoInput />
+      {/* <Counter /> */}
       <TodoList />
     </>
   );
