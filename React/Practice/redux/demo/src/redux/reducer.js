@@ -6,12 +6,15 @@ import {
   TODO_FAILURE,
   TODO_REQUEST,
 } from "../actionType";
+import { saveData } from "../utils/accessLocalStorage";
 
 export const reducerFunction = (state = initialState, { type, payload }) => {
   switch (type) {
     case ADD:
+      saveData("counter", state.counter + payload);
       return { ...state, counter: state.counter + payload };
     case SUB:
+      saveData("counter", state.counter - payload);
       return { ...state, counter: state.counter - payload };
 
     case TODO_REQUEST:

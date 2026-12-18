@@ -1,7 +1,8 @@
 import { legacy_createStore } from "redux";
 import { reducerFunction } from "./reducer";
+import { loadData } from "../utils/accessLocalStorage";
 const initialState = {
-  counter: 1,
+  counter: loadData("counter") || 1,
   todo: [],
   isLoading: false,
   isError: false,

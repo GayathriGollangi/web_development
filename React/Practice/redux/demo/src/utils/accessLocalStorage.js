@@ -1,8 +1,8 @@
-const saveData = (key, value) => {
+export const saveData = (key, value) => {
   localStorage.setItem(key, JSON.stringify(value));
 };
 
-const loadData = (key) => {
+export const loadData = (key) => {
   const value = JSON.parse(localStorage.getItem(key));
   return value;
 };
